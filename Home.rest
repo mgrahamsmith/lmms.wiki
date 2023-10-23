@@ -42,7 +42,6 @@ When attempting to install the mingw dependencies: ::
     E: Unable to locate package libsoundio-mingw-w64
     E: Unable to locate package qt5base-mingw-w64
 
---------------------------------------------------------------------------------
 I originally started with Ubuntu-22.04, but switched to 18.04 to follow the
 `Dependencies Windows`_ guide more closely.  I ran into the same error.  Looking
 through the issues for mentions of 'WSL', I found `this thread <https://github.com/LMMS/lmms/issues/5165>`_
