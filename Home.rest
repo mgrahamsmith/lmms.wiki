@@ -47,3 +47,46 @@ I originally started with Ubuntu-22.04, but switched to 18.04 to follow the
 through the issues for mentions of 'WSL', I found `this thread <https://github.com/LMMS/lmms/issues/5165>`_
 which led me to `this script <https://gist.github.com/tresf/3c739a739b56d8dc0679c3f2f85c349d>`_
 that offers to help with WSL compiling.
+
+After this, I still got: ::
+
+    E: Unable to locate package sdl-mingw-w64
+    E: Unable to locate package qt5base-mingw-w64
+
+Using :code:`apt search sdl` and :code:`apt search qt5base`, I found: ::
+
+    sdl2-mingw-w64/bionic 2.0.20-1 all
+      Simple DirectMedia Layer (SDL) 2 - Windows runtime and headers
+
+And no clear result for qt5, but I decided to use this one: ::
+
+    qt5-default/bionic-updates,bionic-security 5.9.5+dfsg-0ubuntu2.6 amd64
+      Qt 5 development defaults package
+
+Then performed the following: ::
+
+    $ sudo apt-get install sdl2-mingw-w64 qt5-default
+
+Now build output is producing: ::
+
+CMake Error at CMakeLists.txt:163 (FIND_PACKAGE):
+  By not providing "FindQt5.cmake" in CMAKE_MODULE_PATH this project has
+  asked CMake to find a package configuration file provided by "Qt5", but
+  CMake did not find one.
+
+  Could not find a package configuration file provided by "Qt5" (requested
+  version 5.6.0) with any of the following names:
+
+    Qt5Config.cmake
+    qt5-config.cmake
+
+  Add the installation prefix of "Qt5" to CMAKE_PREFIX_PATH or set "Qt5_DIR"
+  to a directory containing one of the above files.  If "Qt5" provides a
+  separate development package or SDK, be sure it has been installed.
+
+
+
+
+
+I decided to run: ::
+
