@@ -98,7 +98,7 @@ I found a potential solution using :code:`apt-file search`. ::
 
 Looks like :code:`qtbase5-dev` is what we need.  After setting the
 CMAKE_PREFIX_PATH: :code:`$ export CMAKE_PREFIX_PATH=/usr/lib/x86_64-linux-gnu/cmake/`
-the build configuration completed, but then failed on: ::
+the build configuration completed, but the build failed on: ::
 
     ...
     plugins/LadspaEffect/caps/CMakeFiles/caps.dir/build.make:661: *** target pattern contains no '%'.  Stop.
