@@ -51,7 +51,7 @@ that offers to help with WSL compiling.
 After this, I still got: ::
 
     E: Unable to locate package sdl-mingw-w64
-    E: Unable to locate package qt5base-mingw-w64
+    E: Unable to locate package s
 
 Using :code:`apt search sdl` and :code:`apt search qt5base`, I found: ::
 
@@ -83,3 +83,27 @@ Now build output is producing: ::
       Add the installation prefix of "Qt5" to CMAKE_PREFIX_PATH or set "Qt5_DIR"
       to a directory containing one of the above files.  If "Qt5" provides a
       separate development package or SDK, be sure it has been installed.
+
+
+`Here <https://askubuntu.com/questions/374755/what-package-do-i-need-to-build-a-qt-5-cmake-application>`_
+I found a potential solution using :code:`apt-file search`. ::
+
+    $ apt-file search  Qt5Config.cmake
+
+    libaccounts-qt5-dev: /usr/lib/x86_64-linux-gnu/cmake/AccountsQt5/AccountsQt5Config.cmake
+    libphonon4qt5-dev: /usr/lib/x86_64-linux-gnu/cmake/phonon4qt5/Phonon4Qt5Config.cmake
+    libsignon-qt5-dev: /usr/lib/x86_64-linux-gnu/cmake/SignOnQt5/SignOnQt5Config.cmake
+    libtelepathy-qt5-dev: /usr/lib/x86_64-linux-gnu/cmake/TelepathyQt5/TelepathyQt5Config.cmake
+    qtbase5-dev: /usr/lib/x86_64-linux-gnu/cmake/Qt5/Qt5Config.cmake
+
+Looks like :code:`qtbase5-dev` is what we need.  After setting the
+CMAKE_PREFIX_PATH: :code:`$ export CMAKE_PREFIX_PATH=/usr/lib/x86_64-linux-gnu/cmake/`
+the build configuration completed, but then failed on: ::
+
+    ...
+    plugins/LadspaEffect/caps/CMakeFiles/caps.dir/build.make:661: *** target pattern contains no '%'.  Stop.
+    CMakeFiles/Makefile2:2101: recipe for target 'plugins/LadspaEffect/caps/CMakeFiles/caps.dir/all' failed
+    make[1]: *** [plugins/LadspaEffect/caps/CMakeFiles/caps.dir/all] Error 2
+    make[1]: *** Waiting for unfinished jobs....
+    ...
+    make: *** [all] Error 2
